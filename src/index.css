@@ -3,14 +3,90 @@
 
 @layer base {
   :root {
-    --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
-    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-display: 'Bricolage Grotesque', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* iPhone Liquid Glass tokens — Light Mode */
+    --glass-canvas: #eef3fb;
+    --glass-bg: rgba(255, 255, 255, 0.62);
+    --glass-bg-strong: rgba(255, 255, 255, 0.78);
+    --glass-bg-nav: rgba(255, 255, 255, 0.66);
+    --glass-well: rgba(255, 255, 255, 0.5);
+    --glass-control: rgba(255, 255, 255, 0.68);
+    --glass-control-hover: rgba(255, 255, 255, 0.92);
+    --glass-segment-track: rgba(15, 23, 42, 0.06);
+    --glass-segment-active: rgba(255, 255, 255, 0.94);
+
+    --glass-border: rgba(255, 255, 255, 0.85);
+    --glass-border-subtle: rgba(15, 23, 42, 0.08);
+    --glass-border-divider: rgba(15, 23, 42, 0.07);
+
+    --glass-shadow:
+      0 14px 38px -14px rgba(15, 23, 42, 0.12),
+      0 2px 8px -2px rgba(15, 23, 42, 0.05),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
+      inset 0 -1px 0 0 rgba(15, 23, 42, 0.03);
+    --glass-shadow-nav:
+      0 8px 28px -12px rgba(15, 23, 42, 0.12),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+    --glass-shadow-btn:
+      0 8px 22px -6px rgba(0, 122, 255, 0.42),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
+    --glass-shadow-control:
+      0 2px 8px -2px rgba(15, 23, 42, 0.06),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+    --glass-shadow-active-tab:
+      0 4px 12px -4px rgba(15, 23, 42, 0.14),
+      0 1px 2px rgba(15, 23, 42, 0.06),
+      inset 0 1px 0 0 rgba(255, 255, 255, 1);
+  }
+
+  .dark {
+    /* iPhone Liquid Glass tokens — Dark Mode */
+    --glass-canvas: #050811;
+    --glass-bg: rgba(24, 31, 48, 0.56);
+    --glass-bg-strong: rgba(26, 33, 52, 0.78);
+    --glass-bg-nav: rgba(14, 19, 32, 0.64);
+    --glass-well: rgba(255, 255, 255, 0.045);
+    --glass-control: rgba(255, 255, 255, 0.08);
+    --glass-control-hover: rgba(255, 255, 255, 0.14);
+    --glass-segment-track: rgba(255, 255, 255, 0.07);
+    --glass-segment-active: rgba(255, 255, 255, 0.16);
+
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --glass-border-subtle: rgba(255, 255, 255, 0.1);
+    --glass-border-divider: rgba(255, 255, 255, 0.08);
+
+    --glass-shadow:
+      0 18px 46px -16px rgba(0, 0, 0, 0.62),
+      0 2px 10px -2px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+      inset 0 -1px 0 0 rgba(0, 0, 0, 0.22);
+    --glass-shadow-nav:
+      0 10px 32px -12px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    --glass-shadow-btn:
+      0 10px 26px -6px rgba(10, 132, 255, 0.48),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.32);
+    --glass-shadow-control:
+      0 2px 8px -2px rgba(0, 0, 0, 0.25),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+    --glass-shadow-active-tab:
+      0 4px 14px -4px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.24);
   }
 
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    background-color: var(--glass-canvas);
+  }
+
+  body {
+    background-color: var(--glass-canvas);
+    min-height: 100vh;
+    overflow-x: clip;
   }
 
   h1, h2, h3, .font-display {
@@ -23,10 +99,143 @@
   }
 }
 
+/* Atmospheric ambient backdrop so frosted glass genuinely refracts soft color */
+.glass-ambient-bg {
+  background-color: var(--glass-canvas);
+  background-image:
+    radial-gradient(60% 50% at 14% 8%, rgba(10, 132, 255, 0.20) 0%, rgba(10, 132, 255, 0) 70%),
+    radial-gradient(55% 48% at 86% 12%, rgba(90, 200, 250, 0.22) 0%, rgba(90, 200, 250, 0) 70%),
+    radial-gradient(55% 50% at 78% 82%, rgba(125, 132, 255, 0.16) 0%, rgba(125, 132, 255, 0) 72%),
+    radial-gradient(48% 44% at 18% 86%, rgba(14, 165, 233, 0.13) 0%, rgba(14, 165, 233, 0) 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(238, 243, 251, 0.2) 100%);
+}
+
+.dark .glass-ambient-bg {
+  background-image:
+    radial-gradient(58% 48% at 14% 8%, rgba(10, 132, 255, 0.28) 0%, rgba(10, 132, 255, 0) 70%),
+    radial-gradient(52% 46% at 88% 14%, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0) 68%),
+    radial-gradient(55% 52% at 76% 84%, rgba(94, 92, 230, 0.22) 0%, rgba(94, 92, 230, 0) 72%),
+    radial-gradient(48% 44% at 18% 88%, rgba(14, 116, 144, 0.16) 0%, rgba(14, 116, 144, 0) 70%),
+    linear-gradient(180deg, rgba(11, 16, 30, 0.65) 0%, rgba(5, 8, 17, 0.9) 100%);
+}
+
+/* Core Liquid Glass Surface */
+.glass-surface {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Stronger frosted surface for modals / popovers / sheets */
+.glass-modal {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(36px) saturate(200%);
+  backdrop-filter: blur(36px) saturate(200%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 28px 70px -18px rgba(15, 23, 42, 0.28),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.65);
+}
+
+.dark .glass-modal {
+  box-shadow:
+    0 28px 70px -16px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Floating translucent top bar */
+.glass-nav {
+  background: var(--glass-bg-nav);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
+  backdrop-filter: blur(30px) saturate(190%);
+  border-bottom: 1px solid var(--glass-border-subtle);
+  box-shadow: var(--glass-shadow-nav);
+}
+
+/* Recessed translucent well inside a glass card */
+.glass-well {
+  background: var(--glass-well);
+  border: 1px solid var(--glass-border-subtle);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.dark .glass-well {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+/* Hairline glass divider */
+.glass-divider {
+  border-color: var(--glass-border-divider);
+}
+
+/* Interactive frosted control / secondary button */
+.glass-control {
+  background: var(--glass-control);
+  border: 1px solid var(--glass-border-subtle);
+  box-shadow: var(--glass-shadow-control);
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-control:hover {
+  background: var(--glass-control-hover);
+}
+
+.glass-control:active {
+  transform: scale(0.98);
+}
+
+/* iOS Segmented Control Track & Active Thumb */
+.glass-segmented {
+  background: var(--glass-segment-track);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid var(--glass-border-subtle);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.dark .glass-segmented {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32);
+}
+
+.glass-segment-active {
+  background: var(--glass-segment-active);
+  box-shadow: var(--glass-shadow-active-tab);
+}
+
+/* Authentic iOS Sapphire Primary Glass CTA */
+.glass-primary-btn {
+  background: linear-gradient(180deg, #1d8bff 0%, #006ee6 100%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: var(--glass-shadow-btn);
+  color: #ffffff;
+  transition: filter 160ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 160ms ease;
+}
+
+.glass-primary-btn:hover {
+  filter: brightness(1.06);
+}
+
+.glass-primary-btn:active {
+  transform: scale(0.985);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-control,
+  .glass-primary-btn {
+    transition: none;
+  }
 }

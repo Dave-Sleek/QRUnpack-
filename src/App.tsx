@@ -564,9 +564,13 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9FA] text-slate-900 dark:bg-[#0B0F14] dark:text-slate-100 transition-colors duration-150">
+    <div className="relative min-h-screen flex flex-col text-slate-900 dark:text-slate-100 transition-colors duration-150">
+      <div
+        aria-hidden="true"
+        className="glass-ambient-bg pointer-events-none fixed inset-0 -z-10"
+      />
       {/* Top Bar Contract: 1 row, 3 zones separated by gap-8 */}
-      <header className="sticky top-0 z-30 h-14 bg-white/90 dark:bg-[#0B0F14]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+      <header className="sticky top-0 z-30 h-14 glass-nav">
         <div className="max-w-6xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <a
@@ -577,7 +581,7 @@ export default function App() {
             }}
             className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-950 dark:text-white whitespace-nowrap shrink-0 font-display"
           >
-            <span className="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center">
+            <span className="w-7 h-7 rounded-[10px] glass-primary-btn flex items-center justify-center">
               <QrCode className="w-4 h-4" />
             </span>
             <span>QRUnpack</span>
@@ -653,7 +657,7 @@ export default function App() {
             <button
               type="button"
               onClick={toggleSound}
-              className="min-h-[40px] min-w-[40px] px-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#131922] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors inline-flex items-center justify-center cursor-pointer shrink-0"
+              className="glass-control min-h-[40px] min-w-[40px] px-2.5 rounded-full text-slate-700 dark:text-slate-200 inline-flex items-center justify-center cursor-pointer shrink-0"
               aria-label={soundEnabled ? 'Mute decode chime' : 'Unmute decode chime'}
               title={soundEnabled ? 'Decode sound on' : 'Decode sound muted'}
             >
@@ -667,7 +671,7 @@ export default function App() {
             <button
               type="button"
               onClick={toggleTheme}
-              className="min-h-[40px] min-w-[40px] px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#131922] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors inline-flex items-center justify-center gap-2 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer"
+              className="glass-control min-h-[40px] min-w-[40px] px-3 rounded-full text-slate-700 dark:text-slate-200 inline-flex items-center justify-center gap-2 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer"
               aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
             >
               {theme === 'light' ? (
@@ -724,16 +728,16 @@ export default function App() {
             <div
               role="tablist"
               aria-label="Smart Action Hub"
-              className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
+              className="glass-segmented grid grid-cols-2 gap-1 p-1 rounded-full"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={hubTab === 'decode'}
                 onClick={() => setHubTab('decode')}
-                className={`min-h-[44px] px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                className={`min-h-[44px] px-3 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
                   hubTab === 'decode'
-                    ? 'bg-white dark:bg-[#131922] text-slate-950 dark:text-white shadow-sm'
+                    ? 'glass-segment-active text-slate-950 dark:text-white'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
@@ -744,9 +748,9 @@ export default function App() {
                 role="tab"
                 aria-selected={hubTab === 'generate'}
                 onClick={() => setHubTab('generate')}
-                className={`min-h-[44px] px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                className={`min-h-[44px] px-3 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
                   hubTab === 'generate'
-                    ? 'bg-white dark:bg-[#131922] text-slate-950 dark:text-white shadow-sm'
+                    ? 'glass-segment-active text-slate-950 dark:text-white'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
@@ -768,9 +772,9 @@ export default function App() {
                 }}
               />
             ) : (
-              <div className="hidden lg:block rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131922] p-5 space-y-3">
+              <div className="hidden lg:block glass-surface rounded-[28px] p-5 space-y-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-[14px] bg-[#007AFF]/12 dark:bg-[#0A84FF]/20 text-[#007AFF] dark:text-[#64b5ff] flex items-center justify-center shrink-0">
                     <QrCode className="w-5 h-5" />
                   </div>
                   <div>
@@ -783,9 +787,9 @@ export default function App() {
                   </div>
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Drop a screenshot, press <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs">Ctrl+V</kbd> / <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs">Cmd+V</kbd>, or scan with your camera.
+                  Drop a screenshot, press <kbd className="glass-well px-1.5 py-0.5 rounded-md font-mono text-xs text-slate-800 dark:text-slate-200">Ctrl+V</kbd> / <kbd className="glass-well px-1.5 py-0.5 rounded-md font-mono text-xs text-slate-800 dark:text-slate-200">Cmd+V</kbd>, or scan with your camera.
                 </p>
-                <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                <div className="pt-2.5 border-t glass-divider text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   Supports Websites · PDF &amp; File Links · Wi-Fi Credentials · vCard Contacts · Email, Phone &amp; SMS · Maps · 2FA Keys · Payment QR
                 </div>
               </div>
@@ -820,7 +824,7 @@ export default function App() {
 
             {mode === 'idle' && (
               <>
-                <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131922] p-4 sm:p-5 space-y-4">
+                <div className="glass-surface rounded-[28px] p-4 sm:p-5 space-y-4">
                   {/* Hidden File Input (supports single or multiple images) */}
                   <input
                     ref={fileInputRef}
@@ -861,13 +865,13 @@ export default function App() {
                         fileInputRef.current?.click();
                       }
                     }}
-                    className={`relative rounded-xl border-2 border-dashed transition-colors p-6 sm:p-8 text-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                    className={`relative glass-well rounded-[22px] border-2 border-dashed transition-all p-6 sm:p-8 text-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] ${
                       isDragging
-                        ? 'border-blue-600 bg-blue-50/70 dark:bg-blue-950/30'
-                        : 'border-slate-300 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-500 bg-slate-50/60 dark:bg-slate-900/40'
+                        ? 'border-[#007AFF] bg-[#007AFF]/10 dark:bg-[#0A84FF]/15 scale-[1.005]'
+                        : 'border-slate-400/35 dark:border-white/20 hover:border-[#007AFF]/60 dark:hover:border-[#0A84FF]/60 hover:bg-white/60 dark:hover:bg-white/[0.07]'
                     }`}
                   >
-                    <div className="mx-auto w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center mb-3 shadow-sm">
+                    <div className="mx-auto w-13 h-13 rounded-[18px] glass-primary-btn flex items-center justify-center mb-3">
                       <ImagePlus className="w-6 h-6" />
                     </div>
                     <p className="text-base font-semibold text-slate-900 dark:text-white">
@@ -888,9 +892,9 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleClipboardButton}
-                      className="min-h-[48px] px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+                      className="glass-control min-h-[48px] px-4 py-3 rounded-[16px] text-slate-800 dark:text-slate-100 text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
                     >
-                      <ClipboardPaste className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                      <ClipboardPaste className="w-4 h-4 text-[#007AFF] dark:text-[#64b5ff] shrink-0" />
                       <span>Paste Image</span>
                     </button>
 
@@ -901,9 +905,9 @@ export default function App() {
                         setInputNotice('');
                         setMode('camera');
                       }}
-                      className="min-h-[48px] px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+                      className="glass-control min-h-[48px] px-4 py-3 rounded-[16px] text-slate-800 dark:text-slate-100 text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
                     >
-                      <Camera className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                      <Camera className="w-4 h-4 text-[#007AFF] dark:text-[#64b5ff] shrink-0" />
                       <span>Use Camera</span>
                     </button>
                   </div>
@@ -912,7 +916,7 @@ export default function App() {
                   {inputNotice && (
                     <div
                       role="status"
-                      className="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/70 px-4 py-3 flex items-start justify-between gap-3 text-xs text-amber-900 dark:text-amber-200"
+                      className="rounded-[18px] bg-amber-500/12 dark:bg-amber-400/12 backdrop-blur-md border border-amber-500/25 dark:border-amber-400/25 px-4 py-3 flex items-start justify-between gap-3 text-xs text-amber-900 dark:text-amber-200"
                     >
                       <div className="flex items-start gap-2">
                         <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
@@ -931,12 +935,12 @@ export default function App() {
 
                   {/* Loaded Image Strip (when decoded from a single image, offers instant Re-crop for multi-QR flyers) */}
                   {loadedImageUrl && activeResult && batchItems.length === 0 && (
-                    <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+                    <div className="pt-3 border-t glass-divider flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
                         <img
                           src={loadedImageUrl}
                           alt="Scanned source thumbnail"
-                          className="w-12 h-12 rounded-lg object-cover border border-slate-200 dark:border-slate-700 shrink-0"
+                          className="w-12 h-12 rounded-[12px] object-cover border border-white/60 dark:border-white/15 shadow-sm shrink-0"
                         />
                         <div className="min-w-0">
                           <p className="text-xs font-medium text-slate-800 dark:text-slate-200 truncate">
@@ -952,7 +956,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => setMode('crop')}
-                        className="min-h-[40px] px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                        className="glass-control min-h-[40px] px-3.5 py-2 rounded-[14px] text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         <Crop className="w-3.5 h-3.5" />
                         <span>Crop Another Area</span>
@@ -1011,7 +1015,7 @@ export default function App() {
       </main>
 
       {/* Clean Quiet Footer with Full Site Navigation */}
-      <footer className="border-t border-slate-200/80 dark:border-slate-800 bg-white/60 dark:bg-[#0B0F14] mt-8">
+      <footer className="border-t glass-divider bg-white/35 dark:bg-white/[0.03] backdrop-blur-xl mt-8">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between text-xs text-slate-500 dark:text-slate-400">
           <p className="max-w-md leading-relaxed">
             QRUnpack decodes all QR images locally on an off-screen HTML5 canvas. Zero-Auth · Local History.

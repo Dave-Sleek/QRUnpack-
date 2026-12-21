@@ -37,7 +37,7 @@ export function InfoPages({ page, onBackToDecoder, onNavigate }: InfoPageProps) 
         <button
           type="button"
           onClick={onBackToDecoder}
-          className="min-h-[40px] px-3 -ml-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800/60 transition-colors inline-flex items-center gap-2 cursor-pointer"
+          className="glass-control min-h-[40px] px-4 rounded-full text-sm font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-2 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Decoder</span>
@@ -45,9 +45,9 @@ export function InfoPages({ page, onBackToDecoder, onNavigate }: InfoPageProps) 
       </div>
 
       {page === 'about' && (
-        <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131922] p-6 sm:p-8 space-y-6">
-          <header className="space-y-2 pb-5 border-b border-slate-100 dark:border-slate-800">
-            <p className="text-xs font-medium text-blue-600 dark:text-blue-400">About QRUnpack</p>
+        <article className="glass-surface rounded-[28px] p-6 sm:p-8 space-y-6">
+          <header className="space-y-2 pb-5 border-b glass-divider">
+            <p className="text-xs font-medium text-[#007AFF] dark:text-[#64b5ff]">About QRUnpack</p>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white [text-wrap:balance]">
               Single-device QR decoding without a second phone
             </h1>
@@ -65,7 +65,7 @@ export function InfoPages({ page, onBackToDecoder, onNavigate }: InfoPageProps) 
             </p>
           </section>
 
-          <section className="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <section className="space-y-3 pt-4 border-t glass-divider">
             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
               Core capabilities
             </h2>
@@ -92,9 +92,9 @@ export function InfoPages({ page, onBackToDecoder, onNavigate }: InfoPageProps) 
       )}
 
       {page === 'privacy' && (
-        <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131922] p-6 sm:p-8 space-y-6">
-          <header className="space-y-2 pb-5 border-b border-slate-100 dark:border-slate-800">
-            <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
+        <article className="glass-surface rounded-[28px] p-6 sm:p-8 space-y-6">
+          <header className="space-y-2 pb-5 border-b glass-divider">
+            <p className="text-xs font-medium text-[#007AFF] dark:text-[#64b5ff]">
               Privacy Policy · Effective November 20, 2026
             </p>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
@@ -114,16 +114,16 @@ export function InfoPages({ page, onBackToDecoder, onNavigate }: InfoPageProps) 
             </p>
           </section>
 
-          <section className="space-y-2.5 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <section className="space-y-2.5 pt-4 border-t glass-divider">
             <h2 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
               2. Zero accounts &amp; local history
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              QRUnpack requires no login, email registration, or profile. To power the &ldquo;Recent Scans&rdquo; list, up to 15 decoded text strings (along with their detected type and timestamp, never image files) are stored locally in your browser&apos;s <code className="text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">localStorage</code>. You can delete individual items or wipe all history at any time with &ldquo;Clear History&rdquo;.
+              QRUnpack requires no login, email registration, or profile. To power the &ldquo;Recent Scans&rdquo; list, up to 15 decoded text strings (along with their detected type and timestamp, never image files) are stored locally in your browser&apos;s <code className="glass-well text-xs px-1.5 py-0.5 rounded-md">localStorage</code>. You can delete individual items or wipe all history at any time with &ldquo;Clear History&rdquo;.
             </p>
           </section>
 
-          <section className="space-y-2.5 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <section className="space-y-2.5 pt-4 border-t glass-divider">
             <h2 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
               3. Optional AI Safety &amp; Summary Check
             </h2>
@@ -132,7 +132,7 @@ export function InfoPages({ page, onBackToDecoder, onNavigate }: InfoPageProps) 
             </p>
           </section>
 
-          <section className="space-y-2.5 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <section className="space-y-2.5 pt-4 border-t glass-divider">
             <h2 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
               4. Questions
             </h2>
@@ -141,7 +141,7 @@ export function InfoPages({ page, onBackToDecoder, onNavigate }: InfoPageProps) 
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
-                className="text-blue-600 dark:text-blue-400 hover:underline font-medium cursor-pointer"
+                className="text-[#007AFF] dark:text-[#64b5ff] hover:underline font-medium cursor-pointer"
               >
                 Contact Us
               </button>{' '}
@@ -152,9 +152,9 @@ export function InfoPages({ page, onBackToDecoder, onNavigate }: InfoPageProps) 
       )}
 
       {page === 'cookies' && (
-        <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131922] p-6 sm:p-8 space-y-6">
-          <header className="space-y-2 pb-5 border-b border-slate-100 dark:border-slate-800">
-            <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
+        <article className="glass-surface rounded-[28px] p-6 sm:p-8 space-y-6">
+          <header className="space-y-2 pb-5 border-b glass-divider">
+            <p className="text-xs font-medium text-[#007AFF] dark:text-[#64b5ff]">
               Cookies &amp; Local Storage · Effective November 20, 2026
             </p>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
@@ -174,14 +174,14 @@ export function InfoPages({ page, onBackToDecoder, onNavigate }: InfoPageProps) 
             </p>
           </section>
 
-          <section className="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <section className="space-y-3 pt-4 border-t glass-divider">
             <h2 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
               2. Browser Local Storage keys
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Instead of server cookies, QRUnpack stores two strictly functional items in your browser&apos;s <code className="text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">localStorage</code> that remain solely on your device:
+              Instead of server cookies, QRUnpack stores two strictly functional items in your browser&apos;s <code className="glass-well text-xs px-1.5 py-0.5 rounded-md">localStorage</code> that remain solely on your device:
             </p>
-            <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 divide-y divide-slate-200/70 dark:divide-slate-800 text-sm">
+            <div className="glass-well rounded-[20px] divide-y divide-slate-900/[0.07] dark:divide-white/[0.08] text-sm">
               <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                 <code className="font-mono text-xs font-semibold text-slate-900 dark:text-white">
                   qrunpack_history_v1
@@ -201,7 +201,7 @@ export function InfoPages({ page, onBackToDecoder, onNavigate }: InfoPageProps) 
             </div>
           </section>
 
-          <section className="space-y-2.5 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <section className="space-y-2.5 pt-4 border-t glass-divider">
             <h2 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
               3. Managing or clearing storage
             </h2>
@@ -213,9 +213,9 @@ export function InfoPages({ page, onBackToDecoder, onNavigate }: InfoPageProps) 
       )}
 
       {page === 'terms' && (
-        <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131922] p-6 sm:p-8 space-y-6">
-          <header className="space-y-2 pb-5 border-b border-slate-100 dark:border-slate-800">
-            <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
+        <article className="glass-surface rounded-[28px] p-6 sm:p-8 space-y-6">
+          <header className="space-y-2 pb-5 border-b glass-divider">
+            <p className="text-xs font-medium text-[#007AFF] dark:text-[#64b5ff]">
               Terms of Use · Effective November 20, 2026
             </p>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
@@ -235,7 +235,7 @@ export function InfoPages({ page, onBackToDecoder, onNavigate }: InfoPageProps) 
             </p>
           </section>
 
-          <section className="space-y-2.5 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <section className="space-y-2.5 pt-4 border-t glass-divider">
             <h2 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
               2. Third-party links &amp; user responsibility
             </h2>
@@ -244,7 +244,7 @@ export function InfoPages({ page, onBackToDecoder, onNavigate }: InfoPageProps) 
             </p>
           </section>
 
-          <section className="space-y-2.5 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <section className="space-y-2.5 pt-4 border-t glass-divider">
             <h2 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
               3. Disclaimer of warranties
             </h2>
@@ -256,27 +256,27 @@ export function InfoPages({ page, onBackToDecoder, onNavigate }: InfoPageProps) 
       )}
 
       {page === 'contact' && (
-        <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131922] p-6 sm:p-8 space-y-5">
+        <article className="glass-surface rounded-[28px] p-6 sm:p-8 space-y-5">
           <header className="space-y-2">
-            <p className="text-xs font-medium text-blue-600 dark:text-blue-400">Contact Us</p>
+            <p className="text-xs font-medium text-[#007AFF] dark:text-[#64b5ff]">Contact Us</p>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
               Email
             </h1>
           </header>
 
-          <div className="rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="glass-well rounded-[20px] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="inline-flex items-center gap-3 text-base sm:text-lg font-semibold font-mono text-slate-950 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors break-all"
+              className="inline-flex items-center gap-3 text-base sm:text-lg font-semibold font-mono text-slate-950 dark:text-white hover:text-[#007AFF] dark:hover:text-[#64b5ff] transition-colors break-all"
             >
-              <Mail className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
+              <Mail className="w-5 h-5 text-[#007AFF] dark:text-[#64b5ff] shrink-0" />
               <span>{CONTACT_EMAIL}</span>
             </a>
 
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131922] hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+              className="glass-control min-h-[44px] px-4 py-2.5 rounded-[14px] text-slate-800 dark:text-slate-100 text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
             >
               {copiedEmail ? (
                 <>

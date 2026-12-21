@@ -127,15 +127,15 @@ export function GenerateQrPanel({ initialValue = '' }: GenerateQrPanelProps) {
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-      className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131922] shadow-sm overflow-hidden"
+      className="glass-surface rounded-[28px] overflow-hidden"
     >
-      <div className="px-5 pt-5 pb-4 border-b border-slate-100 dark:border-slate-800/80 flex items-start justify-between gap-3">
+      <div className="px-5 pt-5 pb-4 border-b glass-divider flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[14px] bg-[#007AFF]/12 dark:bg-[#0A84FF]/20 text-[#007AFF] dark:text-[#64b5ff] flex items-center justify-center shrink-0">
             <QrCode className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="text-xs font-medium text-blue-600 dark:text-blue-400">
+            <div className="text-xs font-medium text-[#007AFF] dark:text-[#64b5ff]">
               Generate QR Code
             </div>
             <h2 className="mt-0.5 text-lg font-semibold text-slate-900 dark:text-white leading-snug">
@@ -150,7 +150,7 @@ export function GenerateQrPanel({ initialValue = '' }: GenerateQrPanelProps) {
               setText('');
               setCopyFeedback('');
             }}
-            className="min-h-[40px] px-3 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+            className="glass-control min-h-[38px] px-3 rounded-full text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Eraser className="w-3.5 h-3.5" />
             <span>Clear</span>
@@ -182,7 +182,7 @@ export function GenerateQrPanel({ initialValue = '' }: GenerateQrPanelProps) {
             rows={3}
             maxLength={MAX_QR_CHARS}
             placeholder="https://example.com or any text, Wi-Fi string, or contact info..."
-            className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 font-mono focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent resize-y min-h-[84px]"
+            className="glass-well w-full rounded-[18px] px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 font-mono focus:outline-none focus:ring-2 focus:ring-[#007AFF] resize-y min-h-[84px]"
           />
         </div>
 
@@ -191,7 +191,7 @@ export function GenerateQrPanel({ initialValue = '' }: GenerateQrPanelProps) {
           <span className="text-xs font-medium text-slate-600 dark:text-slate-300 block">
             Error Correction
           </span>
-          <div className="grid grid-cols-4 gap-1 p-1 bg-slate-100 dark:bg-slate-900 rounded-xl border border-slate-200/70 dark:border-slate-800">
+          <div className="glass-segmented grid grid-cols-4 gap-1 p-1 rounded-full">
             {LEVEL_OPTIONS.map((opt) => {
               const active = level === opt.value;
               return (
@@ -199,9 +199,9 @@ export function GenerateQrPanel({ initialValue = '' }: GenerateQrPanelProps) {
                   key={opt.value}
                   type="button"
                   onClick={() => setLevel(opt.value)}
-                  className={`min-h-[38px] px-1 sm:px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`min-h-[38px] px-1 sm:px-2 py-1.5 rounded-full text-[11px] sm:text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
                     active
-                      ? 'bg-white dark:bg-[#131922] text-slate-950 dark:text-white shadow-sm'
+                      ? 'glass-segment-active text-slate-950 dark:text-white'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                   }`}
                   title={opt.hint}
@@ -226,7 +226,7 @@ export function GenerateQrPanel({ initialValue = '' }: GenerateQrPanelProps) {
                   setFgColor(DEFAULT_FG_COLOR);
                   setBgColor(DEFAULT_BG_COLOR);
                 }}
-                className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                className="text-xs font-medium text-[#007AFF] dark:text-[#64b5ff] hover:underline inline-flex items-center gap-1 cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>Reset colors</span>
@@ -237,7 +237,7 @@ export function GenerateQrPanel({ initialValue = '' }: GenerateQrPanelProps) {
           <div className="grid grid-cols-2 gap-2.5">
             <label
               htmlFor="qr-fg-color"
-              className="min-h-[46px] px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors flex items-center justify-between gap-2.5 cursor-pointer"
+              className="glass-control min-h-[46px] px-3 py-2 rounded-[16px] flex items-center justify-between gap-2.5 cursor-pointer"
             >
               <div className="min-w-0">
                 <div className="text-xs font-medium text-slate-800 dark:text-slate-200">
@@ -253,13 +253,13 @@ export function GenerateQrPanel({ initialValue = '' }: GenerateQrPanelProps) {
                 value={fgColor}
                 onChange={(e) => setFgColor(e.target.value)}
                 aria-label="QR foreground color"
-                className="w-8 h-8 rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent p-0 cursor-pointer shrink-0"
+                className="w-8 h-8 rounded-[10px] border border-white/60 dark:border-white/20 bg-transparent p-0 cursor-pointer shrink-0"
               />
             </label>
 
             <label
               htmlFor="qr-bg-color"
-              className="min-h-[46px] px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors flex items-center justify-between gap-2.5 cursor-pointer"
+              className="glass-control min-h-[46px] px-3 py-2 rounded-[16px] flex items-center justify-between gap-2.5 cursor-pointer"
             >
               <div className="min-w-0">
                 <div className="text-xs font-medium text-slate-800 dark:text-slate-200">
@@ -275,7 +275,7 @@ export function GenerateQrPanel({ initialValue = '' }: GenerateQrPanelProps) {
                 value={bgColor}
                 onChange={(e) => setBgColor(e.target.value)}
                 aria-label="QR background color"
-                className="w-8 h-8 rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent p-0 cursor-pointer shrink-0"
+                className="w-8 h-8 rounded-[10px] border border-white/60 dark:border-white/20 bg-transparent p-0 cursor-pointer shrink-0"
               />
             </label>
           </div>
@@ -289,9 +289,9 @@ export function GenerateQrPanel({ initialValue = '' }: GenerateQrPanelProps) {
         </div>
 
         {/* Live QR Preview */}
-        <div className="rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 p-5 flex flex-col items-center justify-center min-h-[240px]">
+        <div className="glass-well rounded-[22px] p-5 flex flex-col items-center justify-center min-h-[240px]">
           {hasValue && !isOverLimit ? (
-            <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-xs">
+            <div className="rounded-[18px] overflow-hidden border border-white/80 dark:border-white/15 shadow-md">
               <QRCodeCanvas
                 value={trimmed}
                 size={208}
@@ -304,7 +304,7 @@ export function GenerateQrPanel({ initialValue = '' }: GenerateQrPanelProps) {
             </div>
           ) : (
             <div className="text-center space-y-2 max-w-xs">
-              <div className="mx-auto w-12 h-12 rounded-2xl bg-slate-200/70 dark:bg-slate-800 text-slate-400 dark:text-slate-500 flex items-center justify-center">
+              <div className="mx-auto w-12 h-12 rounded-[16px] bg-slate-900/6 dark:bg-white/10 text-slate-400 dark:text-slate-500 flex items-center justify-center">
                 <QrCode className="w-6 h-6" />
               </div>
               <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
@@ -347,7 +347,7 @@ export function GenerateQrPanel({ initialValue = '' }: GenerateQrPanelProps) {
             type="button"
             disabled={!hasValue || isOverLimit}
             onClick={handleDownloadPng}
-            className="flex-1 min-h-[48px] px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-45 disabled:pointer-events-none text-white text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+            className="glass-primary-btn flex-1 min-h-[48px] px-5 py-3 rounded-[16px] disabled:opacity-45 disabled:pointer-events-none text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
           >
             <Download className="w-4 h-4 shrink-0" />
             <span>Download PNG</span>
@@ -357,7 +357,7 @@ export function GenerateQrPanel({ initialValue = '' }: GenerateQrPanelProps) {
             type="button"
             disabled={!hasValue || isOverLimit}
             onClick={handleDownloadSvg}
-            className="min-h-[48px] px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-45 disabled:pointer-events-none text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+            className="glass-control min-h-[48px] px-4 py-3 rounded-[16px] text-slate-800 dark:text-slate-100 disabled:opacity-45 disabled:pointer-events-none text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
           >
             <Download className="w-4 h-4 shrink-0" />
             <span>SVG</span>
@@ -367,7 +367,7 @@ export function GenerateQrPanel({ initialValue = '' }: GenerateQrPanelProps) {
             type="button"
             disabled={!hasValue || isOverLimit}
             onClick={handleCopyPng}
-            className="min-h-[48px] px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-45 disabled:pointer-events-none text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+            className="glass-control min-h-[48px] px-4 py-3 rounded-[16px] text-slate-800 dark:text-slate-100 disabled:opacity-45 disabled:pointer-events-none text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
           >
             {copiedImg ? (
               <>

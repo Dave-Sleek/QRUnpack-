@@ -80,9 +80,9 @@ export function RecentScans({
   return (
     <section
       id="recent-scans"
-      className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131922] overflow-hidden"
+      className="glass-surface rounded-[28px] overflow-hidden"
     >
-      <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+      <div className="px-5 py-4 border-b glass-divider flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
             Recent Scans (Saved on This Device)
@@ -102,14 +102,14 @@ export function RecentScans({
                     onClearAll();
                     setConfirmClear(false);
                   }}
-                  className="min-h-[36px] px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium transition-colors whitespace-nowrap cursor-pointer"
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-rose-600/90 hover:bg-rose-600 text-white text-xs font-medium shadow-sm transition-colors whitespace-nowrap cursor-pointer"
                 >
                   Confirm Clear
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmClear(false)}
-                  className="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap cursor-pointer"
+                  className="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-900/6 dark:hover:bg-white/10 transition-colors whitespace-nowrap cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -118,7 +118,7 @@ export function RecentScans({
               <button
                 type="button"
                 onClick={() => setConfirmClear(true)}
-                className="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                className="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-900/6 dark:hover:bg-white/10 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Clear History</span>
@@ -130,7 +130,7 @@ export function RecentScans({
 
       {items.length === 0 ? (
         <div className="px-5 py-8 text-center">
-          <div className="mx-auto w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-400 dark:text-slate-500 flex items-center justify-center mb-2.5">
+          <div className="glass-well mx-auto w-11 h-11 rounded-[14px] text-slate-400 dark:text-slate-500 flex items-center justify-center mb-2.5">
             <Clock className="w-5 h-5" />
           </div>
           <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
@@ -141,7 +141,7 @@ export function RecentScans({
           </p>
         </div>
       ) : (
-        <ul className="divide-y divide-slate-100 dark:divide-slate-800/80 max-h-[420px] overflow-y-auto">
+        <ul className="divide-y divide-slate-900/[0.07] dark:divide-white/[0.08] max-h-[420px] overflow-y-auto">
           {items.map((item) => {
             const isActive = activeRawText === item.rawText;
             return (
@@ -158,15 +158,15 @@ export function RecentScans({
                 }}
                 className={`group flex items-center gap-3 px-4 py-3 min-h-[60px] transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-blue-50/70 dark:bg-blue-950/30'
-                    : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                    ? 'bg-[#007AFF]/10 dark:bg-[#0A84FF]/16'
+                    : 'hover:bg-white/50 dark:hover:bg-white/[0.05]'
                 }`}
               >
                 <div
-                  className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                  className={`w-9 h-9 rounded-[12px] flex items-center justify-center shrink-0 ${
                     isActive
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                      ? 'glass-primary-btn'
+                      : 'glass-well text-slate-600 dark:text-slate-300'
                   }`}
                 >
                   {getKindIcon(item.kind)}
@@ -192,7 +192,7 @@ export function RecentScans({
                   <button
                     type="button"
                     onClick={(e) => handleCopy(e, item)}
-                    className="min-h-[44px] min-w-[44px] rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-700/60 inline-flex items-center justify-center cursor-pointer"
+                    className="min-h-[44px] min-w-[44px] rounded-full text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/6 dark:hover:bg-white/10 transition-colors inline-flex items-center justify-center cursor-pointer"
                     aria-label="Copy decoded payload"
                     title="Copy"
                   >
@@ -208,7 +208,7 @@ export function RecentScans({
                       e.stopPropagation();
                       onDeleteItem(item.id);
                     }}
-                    className="min-h-[44px] min-w-[44px] rounded-xl text-slate-400 dark:text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 inline-flex items-center justify-center cursor-pointer"
+                    className="min-h-[44px] min-w-[44px] rounded-full text-slate-400 dark:text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/12 dark:hover:bg-rose-400/15 transition-colors inline-flex items-center justify-center cursor-pointer"
                     aria-label="Remove item from history"
                     title="Remove"
                   >

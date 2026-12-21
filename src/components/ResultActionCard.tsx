@@ -159,17 +159,17 @@ export function ResultActionCard({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
       aria-live="polite"
-      className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131922] shadow-sm overflow-hidden"
+      className="glass-surface rounded-[28px] overflow-hidden"
     >
       {/* Header Row: Full-width icon + kicker + title, followed by wrap-safe utility actions */}
-      <div className="px-4 sm:px-5 pt-4 sm:pt-5 pb-3.5 border-b border-slate-100 dark:border-slate-800/80 space-y-3">
+      <div className="px-4 sm:px-5 pt-4 sm:pt-5 pb-3.5 border-b glass-divider space-y-3">
         <div className="flex items-start gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[14px] bg-[#007AFF]/12 dark:bg-[#0A84FF]/20 text-[#007AFF] dark:text-[#64b5ff] flex items-center justify-center shrink-0">
             {renderKindIcon()}
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400">
-              <span className="font-medium text-blue-600 dark:text-blue-400">
+              <span className="font-medium text-[#007AFF] dark:text-[#64b5ff]">
                 {payload.kindLabel}
               </span>
               {sourceInfo?.passUsed && (
@@ -190,7 +190,7 @@ export function ResultActionCard({
             <button
               type="button"
               onClick={() => onGenerateQr(payload.rawText)}
-              className="min-h-[38px] px-3 py-1.5 rounded-xl border border-blue-200 dark:border-blue-900/70 bg-blue-50/70 dark:bg-blue-950/40 text-xs font-medium text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-950/70 transition-colors whitespace-nowrap cursor-pointer"
+              className="min-h-[38px] px-3.5 py-1.5 rounded-full border border-[#007AFF]/25 dark:border-[#0A84FF]/35 bg-[#007AFF]/10 dark:bg-[#0A84FF]/18 text-xs font-medium text-[#0066D6] dark:text-[#7cc0ff] hover:bg-[#007AFF]/18 dark:hover:bg-[#0A84FF]/26 transition-colors whitespace-nowrap cursor-pointer"
             >
               Make QR
             </button>
@@ -199,7 +199,7 @@ export function ResultActionCard({
             <button
               type="button"
               onClick={onOpenCrop}
-              className="min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap cursor-pointer"
+              className="glass-control min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap cursor-pointer"
             >
               Re-crop
             </button>
@@ -207,7 +207,7 @@ export function ResultActionCard({
           <button
             type="button"
             onClick={onScanAnother}
-            className="min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap cursor-pointer"
+            className="glass-control min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap cursor-pointer"
           >
             Scan Another
           </button>
@@ -250,7 +250,7 @@ export function ResultActionCard({
 
           return (
             <>
-              <div className="rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/70 dark:divide-slate-800">
+              <div className="glass-well rounded-[20px] divide-y divide-slate-900/[0.07] dark:divide-white/[0.08]">
                 {/* Explicit Domain & Local Structure Status */}
                 <div className="px-3.5 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-4">
                   <div className="min-w-0">
@@ -261,7 +261,7 @@ export function ResultActionCard({
                       {url.subdomain && (
                         <span className="text-slate-500 dark:text-slate-400">{url.subdomain}</span>
                       )}
-                      <span className="font-semibold text-slate-950 dark:text-white underline decoration-blue-500/60 decoration-2 underline-offset-4">
+                      <span className="font-semibold text-slate-950 dark:text-white underline decoration-[#007AFF]/60 decoration-2 underline-offset-4">
                         {url.rootDomain}
                       </span>
                       {url.port && (
@@ -298,7 +298,7 @@ export function ResultActionCard({
 
                   {payload.file && (
                     <div className="pt-1 text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2">
-                      <FileText className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+                      <FileText className="w-3.5 h-3.5 text-[#007AFF] dark:text-[#64b5ff] shrink-0" />
                       <span className="font-medium shrink-0">{payload.file.label}</span>
                       <span aria-hidden="true">·</span>
                       <span className="font-mono truncate">{payload.file.fileName}</span>
@@ -312,7 +312,7 @@ export function ResultActionCard({
                     url.isShortener ||
                     url.hasUserInfo ||
                     Boolean(url.port)) && (
-                    <div className="pt-2 mt-1 border-t border-slate-200/70 dark:border-slate-800 space-y-1">
+                    <div className="pt-2 mt-1 border-t glass-divider space-y-1">
                       {url.isShortener && (
                         <div className="flex items-start gap-1.5 text-xs text-amber-700 dark:text-amber-400">
                           <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
@@ -359,7 +359,7 @@ export function ResultActionCard({
                   href={url.fullUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 min-h-[48px] px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-sm font-semibold transition-all inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                  className="glass-primary-btn flex-1 min-h-[48px] px-5 py-3 rounded-[16px] text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap"
                 >
                   {payload.kind === 'file' ? (
                     <>
@@ -376,7 +376,7 @@ export function ResultActionCard({
                 <button
                   type="button"
                   onClick={() => handleCopy(url.fullUrl, 'url')}
-                  className="min-h-[48px] px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+                  className="glass-control min-h-[48px] px-5 py-3 rounded-[16px] text-slate-800 dark:text-slate-100 text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
                 >
                   {copiedKey === 'url' ? (
                     <>
@@ -398,7 +398,7 @@ export function ResultActionCard({
         {/* 2. WI-FI NETWORK */}
         {payload.kind === 'wifi' && payload.wifi && (
           <>
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/70 dark:divide-slate-800">
+            <div className="glass-well rounded-[20px] divide-y divide-slate-900/[0.07] dark:divide-white/[0.08]">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 px-4 py-3">
                 <span className="text-xs text-slate-500 dark:text-slate-400 shrink-0">Network (SSID)</span>
                 <span className="text-sm font-semibold text-slate-900 dark:text-white [overflow-wrap:anywhere] sm:text-right">
@@ -422,7 +422,7 @@ export function ResultActionCard({
                     <button
                       type="button"
                       onClick={() => setShowSecret((v) => !v)}
-                      className="min-h-[40px] min-w-[40px] rounded-lg text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-200/60 dark:hover:bg-slate-800 inline-flex items-center justify-center cursor-pointer shrink-0"
+                      className="min-h-[40px] min-w-[40px] rounded-full text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-900/6 dark:hover:bg-white/10 inline-flex items-center justify-center cursor-pointer shrink-0 transition-colors"
                       aria-label={showSecret ? 'Hide password' : 'Show password'}
                     >
                       {showSecret ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -437,7 +437,7 @@ export function ResultActionCard({
                 <button
                   type="button"
                   onClick={() => handleCopy(payload.wifi!.password, 'wifi-pass')}
-                  className="flex-1 min-h-[48px] px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+                  className="glass-primary-btn flex-1 min-h-[48px] px-5 py-3 rounded-[16px] text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
                 >
                   {copiedKey === 'wifi-pass' ? (
                     <>
@@ -455,7 +455,7 @@ export function ResultActionCard({
               <button
                 type="button"
                 onClick={() => handleCopy(payload.wifi!.ssid, 'wifi-ssid')}
-                className={`${payload.wifi.password ? '' : 'flex-1 bg-blue-600 hover:bg-blue-700 text-white border-transparent'} min-h-[48px] px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer`}
+                className={`${payload.wifi.password ? 'glass-control text-slate-800 dark:text-slate-100 font-medium' : 'flex-1 glass-primary-btn font-semibold'} min-h-[48px] px-5 py-3 rounded-[16px] text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer`}
               >
                 {copiedKey === 'wifi-ssid' ? (
                   <>
@@ -476,7 +476,7 @@ export function ResultActionCard({
         {/* 3. VCARD CONTACT */}
         {payload.kind === 'vcard' && payload.vcard && (
           <>
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/70 dark:divide-slate-800">
+            <div className="glass-well rounded-[20px] divide-y divide-slate-900/[0.07] dark:divide-white/[0.08]">
               {(payload.vcard.title || payload.vcard.organization) && (
                 <div className="px-4 py-3 text-sm text-slate-700 dark:text-slate-300">
                   {[payload.vcard.title, payload.vcard.organization].filter(Boolean).join(' · ')}
@@ -488,7 +488,7 @@ export function ResultActionCard({
                     <div className="text-xs text-slate-500 dark:text-slate-400">{p.type}</div>
                     <a
                       href={`tel:${p.value}`}
-                      className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline font-mono break-all"
+                      className="text-sm font-medium text-[#007AFF] dark:text-[#64b5ff] hover:underline font-mono break-all"
                     >
                       {p.value}
                     </a>
@@ -496,7 +496,7 @@ export function ResultActionCard({
                   <button
                     type="button"
                     onClick={() => handleCopy(p.value, `tel-${idx}`)}
-                    className="min-h-[40px] px-3 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 cursor-pointer shrink-0"
+                    className="min-h-[40px] px-3 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-900/6 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
                   >
                     {copiedKey === `tel-${idx}` ? 'Copied' : 'Copy'}
                   </button>
@@ -508,7 +508,7 @@ export function ResultActionCard({
                     <div className="text-xs text-slate-500 dark:text-slate-400">{em.type}</div>
                     <a
                       href={`mailto:${em.value}`}
-                      className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline break-all"
+                      className="text-sm font-medium text-[#007AFF] dark:text-[#64b5ff] hover:underline break-all"
                     >
                       {em.value}
                     </a>
@@ -516,7 +516,7 @@ export function ResultActionCard({
                   <button
                     type="button"
                     onClick={() => handleCopy(em.value, `email-${idx}`)}
-                    className="min-h-[40px] px-3 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 cursor-pointer shrink-0"
+                    className="min-h-[40px] px-3 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-900/6 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
                   >
                     {copiedKey === `email-${idx}` ? 'Copied' : 'Copy'}
                   </button>
@@ -529,7 +529,7 @@ export function ResultActionCard({
                     href={payload.vcard.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-blue-600 dark:text-blue-400 hover:underline break-all"
+                    className="text-sm text-[#007AFF] dark:text-[#64b5ff] hover:underline break-all"
                   >
                     {payload.vcard.url}
                   </a>
@@ -547,7 +547,7 @@ export function ResultActionCard({
               <button
                 type="button"
                 onClick={handleDownloadVcf}
-                className="flex-1 min-h-[48px] px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+                className="glass-primary-btn flex-1 min-h-[48px] px-5 py-3 rounded-[16px] text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>Download .vcf Contact</span>
@@ -555,9 +555,9 @@ export function ResultActionCard({
               <button
                 type="button"
                 onClick={() => handleCopy(payload.rawText, 'vcard-raw')}
-                className="min-h-[48px] px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+                className="glass-control min-h-[48px] px-5 py-3 rounded-[16px] text-slate-800 dark:text-slate-100 text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
               >
-                {copiedKey === 'vcard-raw' ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                {copiedKey === 'vcard-raw' ? <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-4 h-4" />}
                 <span>{copiedKey === 'vcard-raw' ? 'Copied' : 'Copy vCard'}</span>
               </button>
             </div>
@@ -567,7 +567,7 @@ export function ResultActionCard({
         {/* 4. EMAIL */}
         {payload.kind === 'email' && payload.email && (
           <>
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/70 dark:divide-slate-800">
+            <div className="glass-well rounded-[20px] divide-y divide-slate-900/[0.07] dark:divide-white/[0.08]">
               <div className="px-4 py-3">
                 <div className="text-xs text-slate-500 dark:text-slate-400">Recipient</div>
                 <div className="text-sm font-medium text-slate-900 dark:text-white break-all">
@@ -591,7 +591,7 @@ export function ResultActionCard({
             <div className="flex flex-col sm:flex-row gap-2.5">
               <a
                 href={payload.email.mailtoHref}
-                className="flex-1 min-h-[48px] px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                className="glass-primary-btn flex-1 min-h-[48px] px-5 py-3 rounded-[16px] text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap"
               >
                 <Mail className="w-4 h-4" />
                 <span>Send Email</span>
@@ -599,9 +599,9 @@ export function ResultActionCard({
               <button
                 type="button"
                 onClick={() => handleCopy(payload.email!.to, 'email-to')}
-                className="min-h-[48px] px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+                className="glass-control min-h-[48px] px-5 py-3 rounded-[16px] text-slate-800 dark:text-slate-100 text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
               >
-                {copiedKey === 'email-to' ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                {copiedKey === 'email-to' ? <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-4 h-4" />}
                 <span>{copiedKey === 'email-to' ? 'Copied' : 'Copy Address'}</span>
               </button>
             </div>
@@ -613,7 +613,7 @@ export function ResultActionCard({
           <div className="flex flex-col sm:flex-row gap-2.5">
             <a
               href={payload.phone.telHref}
-              className="flex-1 min-h-[48px] px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
+              className="glass-primary-btn flex-1 min-h-[48px] px-5 py-3 rounded-[16px] text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap"
             >
               <Phone className="w-4 h-4" />
               <span>Call Number</span>
@@ -621,9 +621,9 @@ export function ResultActionCard({
             <button
               type="button"
               onClick={() => handleCopy(payload.phone!.number, 'phone-num')}
-              className="min-h-[48px] px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+              className="glass-control min-h-[48px] px-5 py-3 rounded-[16px] text-slate-800 dark:text-slate-100 text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
             >
-              {copiedKey === 'phone-num' ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+              {copiedKey === 'phone-num' ? <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-4 h-4" />}
               <span>{copiedKey === 'phone-num' ? 'Copied' : 'Copy Number'}</span>
             </button>
           </div>
@@ -632,7 +632,7 @@ export function ResultActionCard({
         {/* 6. SMS */}
         {payload.kind === 'sms' && payload.sms && (
           <>
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/70 dark:divide-slate-800">
+            <div className="glass-well rounded-[20px] divide-y divide-slate-900/[0.07] dark:divide-white/[0.08]">
               <div className="px-4 py-3">
                 <div className="text-xs text-slate-500 dark:text-slate-400">Recipient Number</div>
                 <div className="text-sm font-mono font-medium text-slate-900 dark:text-white">
@@ -651,7 +651,7 @@ export function ResultActionCard({
             <div className="flex flex-col sm:flex-row gap-2.5">
               <a
                 href={payload.sms.smsHref}
-                className="flex-1 min-h-[48px] px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                className="glass-primary-btn flex-1 min-h-[48px] px-5 py-3 rounded-[16px] text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>Send SMS</span>
@@ -659,9 +659,9 @@ export function ResultActionCard({
               <button
                 type="button"
                 onClick={() => handleCopy(payload.sms!.body || payload.sms!.number, 'sms-copy')}
-                className="min-h-[48px] px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+                className="glass-control min-h-[48px] px-5 py-3 rounded-[16px] text-slate-800 dark:text-slate-100 text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
               >
-                {copiedKey === 'sms-copy' ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                {copiedKey === 'sms-copy' ? <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-4 h-4" />}
                 <span>{copiedKey === 'sms-copy' ? 'Copied' : 'Copy Text'}</span>
               </button>
             </div>
@@ -671,7 +671,7 @@ export function ResultActionCard({
         {/* 7. GEO LOCATION */}
         {payload.kind === 'geo' && payload.geo && (
           <>
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
+            <div className="glass-well rounded-[20px] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
               <div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">Coordinates</div>
                 <div className="font-mono text-sm font-medium text-slate-900 dark:text-white">
@@ -689,7 +689,7 @@ export function ResultActionCard({
                 href={payload.geo.mapsHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 min-h-[48px] px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                className="glass-primary-btn flex-1 min-h-[48px] px-5 py-3 rounded-[16px] text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap"
               >
                 <MapPin className="w-4 h-4" />
                 <span>Open in Maps</span>
@@ -697,9 +697,9 @@ export function ResultActionCard({
               <button
                 type="button"
                 onClick={() => handleCopy(`${payload.geo!.latitude}, ${payload.geo!.longitude}`, 'geo-copy')}
-                className="min-h-[48px] px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+                className="glass-control min-h-[48px] px-5 py-3 rounded-[16px] text-slate-800 dark:text-slate-100 text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
               >
-                {copiedKey === 'geo-copy' ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                {copiedKey === 'geo-copy' ? <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-4 h-4" />}
                 <span>{copiedKey === 'geo-copy' ? 'Copied' : 'Copy Coordinates'}</span>
               </button>
             </div>
@@ -709,7 +709,7 @@ export function ResultActionCard({
         {/* 8. OTP AUTHENTICATOR */}
         {payload.kind === 'otp' && payload.otp && (
           <>
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/70 dark:divide-slate-800">
+            <div className="glass-well rounded-[20px] divide-y divide-slate-900/[0.07] dark:divide-white/[0.08]">
               <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
                 <span className="text-xs text-slate-500 dark:text-slate-400 shrink-0">Account</span>
                 <span className="text-sm font-medium text-slate-900 dark:text-white [overflow-wrap:anywhere] sm:text-right">
@@ -732,7 +732,7 @@ export function ResultActionCard({
                     <button
                       type="button"
                       onClick={() => setShowSecret((v) => !v)}
-                      className="min-h-[40px] min-w-[40px] rounded-lg text-slate-500 hover:bg-slate-200/60 dark:hover:bg-slate-800 inline-flex items-center justify-center cursor-pointer shrink-0"
+                      className="min-h-[40px] min-w-[40px] rounded-full text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-900/6 dark:hover:bg-white/10 transition-colors inline-flex items-center justify-center cursor-pointer shrink-0"
                       aria-label={showSecret ? 'Hide secret' : 'Show secret'}
                     >
                       {showSecret ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -746,7 +746,7 @@ export function ResultActionCard({
                 <button
                   type="button"
                   onClick={() => handleCopy(payload.otp!.secret, 'otp-secret')}
-                  className="flex-1 min-h-[48px] px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+                  className="glass-primary-btn flex-1 min-h-[48px] px-5 py-3 rounded-[16px] text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
                 >
                   {copiedKey === 'otp-secret' ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                   <span>{copiedKey === 'otp-secret' ? 'Secret Copied' : 'Copy Setup Key'}</span>
@@ -755,9 +755,9 @@ export function ResultActionCard({
               <button
                 type="button"
                 onClick={() => handleCopy(payload.rawText, 'otp-uri')}
-                className="min-h-[48px] px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+                className="glass-control min-h-[48px] px-5 py-3 rounded-[16px] text-slate-800 dark:text-slate-100 text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
               >
-                {copiedKey === 'otp-uri' ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                {copiedKey === 'otp-uri' ? <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-4 h-4" />}
                 <span>{copiedKey === 'otp-uri' ? 'Copied' : 'Copy Full URI'}</span>
               </button>
             </div>
@@ -768,7 +768,7 @@ export function ResultActionCard({
         {(payload.kind === 'payment' || payload.kind === 'text') && (
           <>
             {payload.payment && (
-              <div className="rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/70 dark:divide-slate-800">
+              <div className="glass-well rounded-[20px] divide-y divide-slate-900/[0.07] dark:divide-white/[0.08]">
                 <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
                   <span className="text-xs text-slate-500 dark:text-slate-400 shrink-0">Payment Type</span>
                   <span className="text-sm font-medium text-slate-900 dark:text-white [overflow-wrap:anywhere] sm:text-right">
@@ -785,7 +785,7 @@ export function ResultActionCard({
                 )}
               </div>
             )}
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 p-4">
+            <div className="glass-well rounded-[20px] p-4">
               <pre className="font-mono text-sm text-slate-900 dark:text-slate-100 whitespace-pre-wrap break-all leading-relaxed select-all max-h-60 overflow-y-auto">
                 {payload.rawText}
               </pre>
@@ -793,7 +793,7 @@ export function ResultActionCard({
             <button
               type="button"
               onClick={() => handleCopy(payload.rawText, 'text-main')}
-              className="w-full min-h-[48px] px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+              className="glass-primary-btn w-full min-h-[48px] px-5 py-3 rounded-[16px] text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
             >
               {copiedKey === 'text-main' ? (
                 <>
@@ -822,14 +822,14 @@ export function ResultActionCard({
               <span>{showRaw ? 'Hide raw QR string' : 'Inspect raw QR string'}</span>
             </button>
             {showRaw && (
-              <div className="mt-2 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 p-3 flex items-start justify-between gap-3">
+              <div className="mt-2 glass-well rounded-[18px] p-3 flex items-start justify-between gap-3">
                 <code className="font-mono text-xs text-slate-700 dark:text-slate-300 break-all whitespace-pre-wrap select-all">
                   {payload.rawText}
                 </code>
                 <button
                   type="button"
                   onClick={() => handleCopy(payload.rawText, 'raw-str')}
-                  className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline shrink-0 cursor-pointer"
+                  className="text-xs font-medium text-[#007AFF] dark:text-[#64b5ff] hover:underline shrink-0 cursor-pointer"
                 >
                   {copiedKey === 'raw-str' ? 'Copied' : 'Copy'}
                 </button>
@@ -839,7 +839,7 @@ export function ResultActionCard({
         )}
 
         {/* Optional Gemini AI Safety & Summary Check (On-Demand Only) */}
-        <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-3">
+        <div className="pt-4 border-t glass-divider space-y-3">
           {aiStatus === 'idle' && (
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
@@ -848,23 +848,23 @@ export function ResultActionCard({
               <button
                 type="button"
                 onClick={handleRunAiCheck}
-                className="min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs font-semibold transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                className="glass-control min-h-[44px] px-4 py-2.5 rounded-[14px] text-slate-900 dark:text-slate-100 text-xs font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                <Sparkles className="w-4 h-4 text-[#007AFF] dark:text-[#64b5ff]" />
                 <span>AI Safety & Summary Check</span>
               </button>
             </div>
           )}
 
           {aiStatus === 'loading' && (
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 p-4 flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300">
-              <div className="w-4 h-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin shrink-0" />
+            <div className="glass-well rounded-[18px] p-4 flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300">
+              <div className="w-4 h-4 border-2 border-[#007AFF] border-t-transparent rounded-full animate-spin shrink-0" />
               <span>Checking payload structure and link safety with Gemini...</span>
             </div>
           )}
 
           {aiStatus === 'error' && (
-            <div className="rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="rounded-[18px] bg-rose-500/10 dark:bg-rose-400/12 backdrop-blur-md border border-rose-500/25 dark:border-rose-400/25 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-start gap-2.5 text-xs text-rose-800 dark:text-rose-300">
                 <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{aiError}</span>
@@ -872,7 +872,7 @@ export function ResultActionCard({
               <button
                 type="button"
                 onClick={handleRunAiCheck}
-                className="min-h-[40px] px-3.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-800 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/50 whitespace-nowrap shrink-0 cursor-pointer"
+                className="glass-control min-h-[40px] px-3.5 py-2 rounded-full text-xs font-semibold text-rose-700 dark:text-rose-300 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Retry Check
               </button>
@@ -880,7 +880,7 @@ export function ResultActionCard({
           )}
 
           {aiStatus === 'success' && aiResult && (
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 p-4 space-y-2.5">
+            <div className="glass-well rounded-[18px] p-4 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   {aiResult.safetyAssessment === 'Safe' && (

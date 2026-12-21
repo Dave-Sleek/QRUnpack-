@@ -85,8 +85,8 @@ export function BatchResultsList({
   const ringOffset = ringCircumference * (1 - progressPercent / 100);
 
   return (
-    <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131922] overflow-hidden">
-      <div className="border-b border-slate-100 dark:border-slate-800/80">
+    <section className="glass-surface rounded-[28px] overflow-hidden">
+      <div className="border-b glass-divider">
         <div className="px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             {isProcessing && (
@@ -101,7 +101,7 @@ export function BatchResultsList({
                   r={ringRadius}
                   fill="none"
                   strokeWidth="2.5"
-                  className="stroke-slate-200 dark:stroke-slate-800"
+                  className="stroke-slate-900/10 dark:stroke-white/15"
                 />
                 <circle
                   cx="11"
@@ -112,7 +112,7 @@ export function BatchResultsList({
                   strokeLinecap="round"
                   strokeDasharray={ringCircumference}
                   strokeDashoffset={ringOffset}
-                  className="stroke-blue-600 dark:stroke-blue-400 transition-[stroke-dashoffset] duration-200"
+                  className="stroke-[#007AFF] dark:stroke-[#0A84FF] transition-[stroke-dashoffset] duration-200"
                 />
               </svg>
             )}
@@ -123,7 +123,7 @@ export function BatchResultsList({
               </h2>
               <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 tabular-nums mt-0.5">
                 {isProcessing ? (
-                  <span className="text-blue-600 dark:text-blue-400 font-medium">
+                  <span className="text-[#007AFF] dark:text-[#64b5ff] font-medium">
                     Processed {completedCount} of {items.length} · {remainingCount}{' '}
                     {remainingCount === 1 ? 'file' : 'files'} remaining ({progressPercent}%)
                   </span>
@@ -153,7 +153,7 @@ export function BatchResultsList({
               <button
                 type="button"
                 onClick={handleCopyAll}
-                className="min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                className="glass-control min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-800 dark:text-slate-100 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
               >
                 {copiedAll ? (
                   <>
@@ -171,7 +171,7 @@ export function BatchResultsList({
             <button
               type="button"
               onClick={onClearBatch}
-              className="min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+              className="min-h-[38px] px-3 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/6 dark:hover:bg-white/10 transition-colors inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
               <span>Clear</span>
@@ -187,17 +187,17 @@ export function BatchResultsList({
             aria-valuenow={completedCount}
             aria-valuemin={0}
             aria-valuemax={items.length}
-            className="h-1.5 w-full bg-slate-100 dark:bg-slate-800/90 overflow-hidden"
+            className="h-1.5 w-full bg-slate-900/10 dark:bg-white/10 overflow-hidden"
           >
             <div
-              className="h-full bg-blue-600 dark:bg-blue-500 transition-[width] duration-200 ease-out"
+              className="h-full bg-gradient-to-r from-[#1d8bff] to-[#007AFF] transition-[width] duration-200 ease-out"
               style={{ width: `${Math.max(progressPercent, 4)}%` }}
             />
           </div>
         )}
       </div>
 
-      <ul className="divide-y divide-slate-100 dark:divide-slate-800/80 max-h-[430px] overflow-y-auto">
+      <ul className="divide-y divide-slate-900/[0.07] dark:divide-white/[0.08] max-h-[430px] overflow-y-auto">
         {items.map((item) => {
           const isDecoded = item.status === 'decoded' && item.payload;
           const isActive = isDecoded && activeRawText === item.payload!.rawText;
@@ -220,9 +220,9 @@ export function BatchResultsList({
                 isDecoded ? 'cursor-pointer' : ''
               } ${
                 isActive
-                  ? 'bg-blue-50/70 dark:bg-blue-950/30'
+                  ? 'bg-[#007AFF]/10 dark:bg-[#0A84FF]/16'
                   : isDecoded
-                    ? 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                    ? 'hover:bg-white/50 dark:hover:bg-white/[0.05]'
                     : ''
               }`}
             >
@@ -232,10 +232,10 @@ export function BatchResultsList({
                   <img
                     src={item.imageUrl}
                     alt={item.fileName}
-                    className="w-12 h-12 rounded-lg object-cover border border-slate-200 dark:border-slate-700 shrink-0 bg-slate-100 dark:bg-slate-900"
+                    className="w-12 h-12 rounded-[12px] object-cover border border-white/60 dark:border-white/15 shrink-0 bg-slate-100/60 dark:bg-white/5"
                   />
                 ) : (
-                  <div className="w-12 h-12 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 text-slate-400 flex items-center justify-center shrink-0">
+                  <div className="glass-well w-12 h-12 rounded-[12px] text-slate-400 flex items-center justify-center shrink-0">
                     <ImageOff className="w-5 h-5" />
                   </div>
                 )}
@@ -257,7 +257,7 @@ export function BatchResultsList({
                   </div>
 
                   {item.status === 'pending' || item.status === 'scanning' ? (
-                    <div className="flex items-center gap-1.5 text-xs text-blue-600 dark:text-blue-400 font-medium">
+                    <div className="flex items-center gap-1.5 text-xs text-[#007AFF] dark:text-[#64b5ff] font-medium">
                       <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
                       <span>{item.status === 'scanning' ? 'Decoding QR code...' : 'Queued'}</span>
                     </div>
@@ -304,7 +304,7 @@ export function BatchResultsList({
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="min-h-[40px] min-w-[40px] rounded-xl text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 inline-flex items-center justify-center"
+                        className="min-h-[40px] min-w-[40px] rounded-full text-[#007AFF] dark:text-[#64b5ff] hover:bg-[#007AFF]/10 dark:hover:bg-[#0A84FF]/18 transition-colors inline-flex items-center justify-center"
                         aria-label={item.payload.kind === 'file' ? 'Open file' : 'Open link in new tab'}
                         title={item.payload.kind === 'file' ? 'Open file' : 'Open link'}
                       >
@@ -321,7 +321,7 @@ export function BatchResultsList({
                         e.stopPropagation();
                         void copyText(item.payload!.rawText, item.id);
                       }}
-                      className="min-h-[40px] min-w-[40px] rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700/60 inline-flex items-center justify-center cursor-pointer"
+                      className="min-h-[40px] min-w-[40px] rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-900/6 dark:hover:bg-white/10 transition-colors inline-flex items-center justify-center cursor-pointer"
                       aria-label="Copy decoded payload"
                       title="Copy"
                     >
@@ -341,10 +341,10 @@ export function BatchResultsList({
                       e.stopPropagation();
                       onCropItem(item);
                     }}
-                    className={`min-h-[40px] px-2.5 rounded-xl text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                    className={`min-h-[40px] px-3 rounded-full text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
                       item.status === 'not_found'
-                        ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 hover:bg-amber-100 dark:hover:bg-amber-950/80'
-                        : 'text-slate-500 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800'
+                        ? 'bg-amber-500/14 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 dark:border-amber-400/30 hover:bg-amber-500/22 dark:hover:bg-amber-400/22'
+                        : 'text-slate-500 dark:text-slate-400 hover:bg-slate-900/6 dark:hover:bg-white/10'
                     }`}
                     title={item.status === 'not_found' ? 'Crop & Retry' : 'Re-crop'}
                   >
